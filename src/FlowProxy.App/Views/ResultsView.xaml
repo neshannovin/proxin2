@@ -1,0 +1,58 @@
+<UserControl x:Class="FlowProxy.App.Views.ResultsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:FlowProxy.App.Controls"
+             FlowDirection="RightToLeft">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="نتایج اجرا" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" DockPanel.Dock="Right" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <Button Content="خروجی CSV" Command="{Binding ExportCsvCommand}" Padding="12,6" Margin="0,0,8,0" />
+        <Button Content="خروجی JSON" Command="{Binding ExportJsonCommand}" Padding="12,6" Margin="0,0,8,0" />
+        <Button Content="بروزرسانی" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding RefreshCommand}" />
+      </StackPanel>
+    </DockPanel>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+      <ComboBox ItemsSource="{Binding StatusChoices}" SelectedItem="{Binding StatusFilter}" Width="120" Margin="0,0,8,0" />
+      <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="240" Padding="6,4" Margin="0,0,8,0" />
+      <Button Content="فیلتر" Command="{Binding RefreshCommand}" Padding="12,5" />
+    </StackPanel>
+
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Results}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              VirtualizingPanel.IsVirtualizing="True"
+              VirtualizingPanel.VirtualizationMode="Recycling">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="شناسه اجرا" Binding="{Binding RunId}" Width="80" />
+        <DataGridTextColumn Header="پروکسی" Binding="{Binding ProxyUri}" Width="180" />
+        <DataGridTextColumn Header="کشور" Binding="{Binding Country}" Width="60" />
+        <DataGridTextColumn Header="شبکه" Binding="{Binding AsnType}" Width="85" />
+        <DataGridTextColumn Header="تاخیر" Binding="{Binding LatencyMs}" Width="70" />
+        <DataGridTextColumn Header="موتور" Binding="{Binding Engine}" Width="55" />
+        <DataGridTextColumn Header="مرحله" Binding="{Binding StageReached}" Width="60" />
+        <DataGridTemplateColumn Header="وضعیت" Width="90">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <controls:StatusPill Status="{Binding Status}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="کلاس خطا" Binding="{Binding ErrorClass}" Width="120" />
+        <DataGridTextColumn Header="مدت (ms)" Binding="{Binding DurationMs}" Width="85" />
+        <DataGridTextColumn Header="زمان" Binding="{Binding Timestamp, StringFormat=HH:mm:ss}" Width="85" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" Margin="0,10,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+  </Grid>
+</UserControl>

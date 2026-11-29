@@ -1,0 +1,66 @@
+<Window x:Class="FlowProxy.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FlowProxy Studio"
+        Height="860"
+        Width="1360"
+        MinWidth="1024"
+        MinHeight="680"
+        FlowDirection="RightToLeft"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        WindowStartupLocation="CenterScreen">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="42"
+                  CornerRadius="8"
+                  GlassFrameThickness="1"
+                  ResizeBorderThickness="6"
+                  UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="42" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Custom RTL Title Bar -->
+    <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="0,0,0,1">
+      <DockPanel LastChildFill="True">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button Content="—" Width="42" Height="42" Click="MinimizeClick" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" />
+          <Button Content="☐" Width="42" Height="42" Click="MaximizeRestoreClick" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" />
+          <Button Content="✕" Width="42" Height="42" Click="CloseClick" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextPrimaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0">
+          <TextBlock Text="FlowProxy Studio" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" />
+          <TextBlock Text="  |  مدیریت هوشمند پروکسی و جریان مرورگر" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Main Body: RTL Sidebar + Content -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="210" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1,0,0,0" Padding="10,16">
+        <StackPanel>
+          <Button Content="منابع پروکسی" Command="{Binding NavigateCommand}" CommandParameter="Sources" Padding="12,10" Margin="0,0,0,6" HorizontalContentAlignment="Right" />
+          <Button Content="استخر پروکسی" Command="{Binding NavigateCommand}" CommandParameter="Pool" Padding="12,10" Margin="0,0,0,6" HorizontalContentAlignment="Right" />
+          <Button Content="ویرایشگر جریان" Command="{Binding NavigateCommand}" CommandParameter="FlowEditor" Padding="12,10" Margin="0,0,0,6" HorizontalContentAlignment="Right" />
+          <Button Content="اجرای جریان" Command="{Binding NavigateCommand}" CommandParameter="Run" Padding="12,10" Margin="0,0,0,6" HorizontalContentAlignment="Right" />
+          <Button Content="نتایج اجرا" Command="{Binding NavigateCommand}" CommandParameter="Results" Padding="12,10" Margin="0,0,0,6" HorizontalContentAlignment="Right" />
+          <Button Content="گزارش رویدادها" Command="{Binding NavigateCommand}" CommandParameter="Logs" Padding="12,10" Margin="0,0,0,6" HorizontalContentAlignment="Right" />
+          <Separator Margin="0,10" />
+          <Button Content="تنظیمات" Command="{Binding NavigateCommand}" CommandParameter="Settings" Padding="12,10" HorizontalContentAlignment="Right" />
+        </StackPanel>
+      </Border>
+
+      <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" />
+    </Grid>
+  </Grid>
+</Window>
